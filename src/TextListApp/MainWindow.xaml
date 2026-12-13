@@ -1,0 +1,28 @@
+<Window x:Class="TextListApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Список строк — лабораторная 1.2" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="16">
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Добавление строк в список" FontSize="25" FontWeight="SemiBold" Margin="0,0,0,20"/>
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="NewItemText" Height="40" VerticalContentAlignment="Center"
+                     Margin="0,0,12,0" KeyDown="NewItemText_KeyDown"/>
+            <Button x:Name="AddButton" Grid.Column="1" Content="Добавить" Click="AddButton_Click"
+                    MinWidth="130" Height="40"/>
+        </Grid>
+        <ListBox x:Name="ItemsList" Grid.Row="2" Padding="6"/>
+        <TextBlock Grid.Row="3" Margin="0,12,0,0" Foreground="#596579"
+                   Text="Введите текст и нажмите «Добавить» или Enter."/>
+    </Grid>
+</Window>

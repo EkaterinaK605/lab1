@@ -1,0 +1,30 @@
+<Window x:Class="DateDifferenceApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Разность дат — лабораторная 1.4" Height="360" Width="720"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="16">
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Сколько времени прошло с выбранной даты?" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,24"/>
+        <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,12">
+            <ComboBox x:Name="YearBox" Height="40" Margin="0,0,10,0" VerticalContentAlignment="Center"
+                      SelectionChanged="YearOrMonth_SelectionChanged"/>
+            <ComboBox x:Name="MonthBox" Height="40" Margin="0,0,10,0" VerticalContentAlignment="Center"
+                      SelectionChanged="YearOrMonth_SelectionChanged"/>
+            <ComboBox x:Name="DayBox" Height="40" VerticalContentAlignment="Center"
+                      SelectionChanged="DayBox_SelectionChanged"/>
+        </UniformGrid>
+        <UniformGrid Grid.Row="2" Columns="3">
+            <TextBlock Text="Год" Foreground="#596579"/>
+            <TextBlock Text="Месяц" Foreground="#596579"/>
+            <TextBlock Text="День" Foreground="#596579"/>
+        </UniformGrid>
+        <TextBlock x:Name="ResultText" Grid.Row="3" Margin="0,26,0,0" TextWrapping="Wrap"
+                   FontSize="18" VerticalAlignment="Top"/>
+    </Grid>
+</Window>

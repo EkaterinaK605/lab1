@@ -1,0 +1,25 @@
+<Window x:Class="TextFileEditorApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Текстовый файл — лабораторная 1.5" Height="480" Width="760"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="16">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" FontSize="15">
+            <MenuItem Header="Файл">
+                <MenuItem x:Name="OpenMenuItem" Header="Открыть…" Click="OpenMenuItem_Click"/>
+                <MenuItem x:Name="SaveMenuItem" Header="Сохранить…" Click="SaveMenuItem_Click"/>
+            </MenuItem>
+        </Menu>
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock x:Name="StatusText" Text="Файл не выбран" Margin="6,2"/>
+        </StatusBar>
+        <Grid Margin="22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Содержимое текстового файла" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,16"/>
+            <ListBox x:Name="LinesList" Grid.Row="1" Padding="8" FontFamily="Consolas" FontSize="16"/>
+        </Grid>
+    </DockPanel>
+</Window>
